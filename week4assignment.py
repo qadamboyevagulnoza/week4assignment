@@ -25,7 +25,6 @@ def calculate_kilojoules_used(workout_type, duration_minutes, intensity):
 
     return rate * duration_minutes
 
-
 def calculate_exertion_level(age, rest_pulse, active_pulse):
     max_hr = 220 - age
     heart_rate_reserve = max_hr - rest_pulse
@@ -45,7 +44,6 @@ def determine_activity_zone(intensity_percent):
     else:
         return "Maximum Activity"
 
-
 def calculate_fitness_rating(kilojoules, duration, zone):
     base_rating = kilojoules * 0.024 + duration * 2
 
@@ -62,6 +60,7 @@ def calculate_fitness_rating(kilojoules, duration, zone):
 
     final_rating = base_rating * zone_factor
     return round(final_rating, 1)
+
 
 
 def should_take_break(active_days, total_minutes, avg_intensity):
@@ -97,7 +96,6 @@ def generate_activity_analysis(participant, workout_type, duration, intensity, a
     print(f"Consecutive Active Days: {active_days}")
     print(f"Break Day Needed: {'Yes' if break_needed else 'No'}")
     print()
-
 
 print("EXERCISE PROGRAM MONITOR")
 generate_activity_analysis("Robin", "aerobic", 45, "high", 28, 65, 155, 3)
